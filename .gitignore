@@ -1,0 +1,55 @@
+# Carpetas de compilación
+bin/
+obj/
+.vs/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Archivos de usuario
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Carpetas de paquetes NuGet
+*.nupkg
+*.snupkg
+.nuget/
+
+# Archivos de depuración
+*.pdb
+*.dbmdl
+*.mdf
+*.ldf
+
+# Archivos de configuración local (con datos sensibles)
+appsettings.*.json
+!appsettings.Development.json
+!appsettings.json
+
+# Archivos de ambiente
+.env
+.env.local
+
+# IDE
+.idea/
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Archivos de profiling
+*.prof
+*.mem
+*.log
+
+# Carpeta de tests
+TestResults/
+coverage/
+
+# Rider (JetBrains)
+.idea/
+*.sln.iml

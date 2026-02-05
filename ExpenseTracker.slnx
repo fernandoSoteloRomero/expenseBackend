@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/ExpenseTracker.Api/">
+    <Project Path="ExpenseTracker.Api/ExpenseTracker.csproj" />
+  </Folder>
+  <Project Path="ExpenseTracker.Application/ExpenseTracker.Application.csproj" />
+  <Project Path="ExpenseTracker.Domain/ExpenseTracker.Domain.csproj" />
+  <Project Path="ExpenseTracker.Infrastructure/ExpenseTracker.Infrastructure.csproj" />
+</Solution>
