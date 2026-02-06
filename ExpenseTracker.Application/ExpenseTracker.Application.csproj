@@ -8,6 +8,11 @@
 
   <ItemGroup>
     <Folder Include="Auth/" />
+    <Folder Include="Categories/" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ExpenseTracker.Domain\ExpenseTracker.Domain.csproj" />
   </ItemGroup>
 
 </Project>
