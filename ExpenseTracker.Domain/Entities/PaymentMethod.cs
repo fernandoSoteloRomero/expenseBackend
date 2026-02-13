@@ -5,7 +5,6 @@ namespace ExpenseTracker.Domain.Entities;
 public class PaymentMethod
 {
   public Guid Id { get; private set; }
-  public string UserId { get; private set; }
 
   public string Name { get; private set; } = null!;
   public string? Description { get; private set; }
@@ -13,13 +12,28 @@ public class PaymentMethod
 
   private PaymentMethod() { }
 
-  public PaymentMethod(string userId, string name, string? description = null)
+  public PaymentMethod(string name, string? description = null)
   {
     Id = Guid.NewGuid();
-    UserId = userId;
     Name = name;
     Description = description;
     IsActive = true;
+  }
+
+  public void Update(string name, string? description)
+  {
+    if (string.IsNullOrWhiteSpace(name))
+    {
+      throw new ArgumentException("El nombre del método de pago es obligatorio");
+    }
+
+    if (name.Length > 100)
+    {
+      throw new ArgumentException("El nombre del método de pago no puede exceder los 100 caracteres");
+    }
+
+    Name = name;
+    Description = description;
   }
 
   public void Deactivate()
