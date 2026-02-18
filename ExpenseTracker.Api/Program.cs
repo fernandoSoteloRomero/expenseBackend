@@ -1,6 +1,8 @@
 using System.Text;
 using ExpenseTracker.Application.Categories;
 using ExpenseTracker.Application.Common;
+using ExpenseTracker.Application.Expenses;
+using ExpenseTracker.Application.Mappers;
 using ExpenseTracker.Application.PaymentMethods;
 using ExpenseTracker.Infrastructure.Persistence;
 using ExpenseTracker.Infrastructure.Persistence.Identity;
@@ -9,6 +11,11 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using Mapster;
+using MapsterMapper;
+using ExpenseTracker.Infrastructure.Persistence.Repositories;
+using ExpenseTracker.Infrastructure.Persistence.Seed;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -27,19 +34,19 @@ builder.Services.AddSwaggerGen(c =>
         Description = "Ingrese 'Bearer {token}'"
     });
     c.AddSecurityRequirement(new OpenApiSecurityRequirement
-  {
     {
-      new OpenApiSecurityScheme
-      {
-        Reference = new OpenApiReference
         {
-          Type = ReferenceType.SecurityScheme,
-          Id = "Bearer"
+            new OpenApiSecurityScheme
+            {
+                Reference = new OpenApiReference
+                {
+                    Type = ReferenceType.SecurityScheme,
+                    Id = "Bearer"
+                }
+            },
+            Array.Empty<string>()
         }
-      },
-      Array.Empty<string>()
-    }
-  });
+    });
 });
 
 builder.Services.AddDbContext<AppDbContext>(options =>
@@ -84,11 +91,23 @@ builder.Services.AddAuthentication(options =>
 
 builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
 
+builder.Services.AddScoped<IExpenseRepository, ExpenseRepository>();
+
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IPaymentMethodService, PaymentMethodService>();
 
+builder.Services.AddScoped<IExpenseService, ExpenseService>();
 
 
+// * Mapster configuration
+// * 1) registra mappings
+MappingConfig.RegisterMappings();
+
+// * 2) Singleton del config
+builder.Services.AddSingleton(TypeAdapterConfig.GlobalSettings);
+
+// * 3) Mapper
+builder.Services.AddScoped<IMapper, ServiceMapper>();
 
 var app = builder.Build();
 
@@ -103,4 +122,11 @@ app.UseAuthorization();
 
 app.UseHttpsRedirection();
 app.MapControllers();
+
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await DbSeeder.SeedAsync(db);
+}
+
 app.Run();

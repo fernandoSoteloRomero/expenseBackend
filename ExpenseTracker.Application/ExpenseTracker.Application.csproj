@@ -9,10 +9,18 @@
   <ItemGroup>
     <Folder Include="Auth/" />
     <Folder Include="Categories/" />
+    <Folder Include="Common/Paging/" />
+    <Folder Include="Expenses/" />
+    <Folder Include="Expenses/Dtos/" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\ExpenseTracker.Domain\ExpenseTracker.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Mapster" Version="7.4.0" />
+    <PackageReference Include="Mapster.DependencyInjection" Version="1.0.1" />
   </ItemGroup>
 
 </Project>

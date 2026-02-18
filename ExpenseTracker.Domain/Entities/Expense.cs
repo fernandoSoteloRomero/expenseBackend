@@ -6,7 +6,7 @@ public class Expense
 {
   public Guid Id { get; private set; }
 
-  public string UserId { get; private set; }
+  public string UserId { get; private set; } = null!;
   public Guid CategoryId { get; private set; }
   public Guid PaymentMethodId { get; private set; }
   public Guid CurrencyId { get; private set; }
@@ -15,6 +15,11 @@ public class Expense
   public string? Description { get; private set; }
   public DateTime ExpenseDate { get; private set; }
   public DateTime CreatedAt { get; private set; }
+
+  // ✅ Navigations (para Include)
+  public Category Category { get; private set; } = null!;
+  public PaymentMethod PaymentMethod { get; private set; } = null!;
+  public Currency Currency { get; private set; } = null!;
 
   private Expense() { }
 

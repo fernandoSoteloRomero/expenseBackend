@@ -26,17 +26,17 @@ public class ExpenseConfiguration : IEntityTypeConfiguration<Expense>
         builder.Property(e => e.Description)
             .HasMaxLength(500);
         
-        builder.HasOne<Category>()
+        builder.HasOne(e => e.Category)
             .WithMany()
             .HasForeignKey(e => e.CategoryId)
             .OnDelete(DeleteBehavior.Restrict);
         
-        builder.HasOne<PaymentMethod>()
+        builder.HasOne(e => e.PaymentMethod)
             .WithMany()
             .HasForeignKey(e => e.PaymentMethodId)
             .OnDelete(DeleteBehavior.Restrict);
         
-        builder.HasOne<Currency>()
+        builder.HasOne(e => e.Currency)
             .WithMany()
             .HasForeignKey(e => e.CurrencyId)
             .OnDelete(DeleteBehavior.Restrict);

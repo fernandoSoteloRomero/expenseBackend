@@ -23,6 +23,8 @@
 
   <ItemGroup>
     <Folder Include="Persistence/Identity/" />
+    <Folder Include="Persistence/Repositories/" />
+    <Folder Include="Persistence\Seed\" />
   </ItemGroup>
 
 </Project>
